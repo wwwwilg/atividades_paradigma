@@ -1,0 +1,10 @@
+Capitúlo 9 - Atividade 2 Go
+O que acontece com a ordem das mensagens exibidas?
+
+As mensagens da Função normal e da Corrotina se intercalam. Não há uma ordem fixa. A execução do programa não espera que a goroutine termine para continuar.
+
+Por que as mensagens da corrotina e da função normal se intercalam?
+Isso acontece porque a palavra-chave go faz com que a função escrever("Corrotina") seja executada em paralelo em uma goroutine separada. O agendador do Go distribui o tempo de processamento entre a goroutine e a função principal (main), fazendo com que a execução de ambas se entrelace. A time.Sleep dentro da função escrever também ajuda a visualizar essa alternância, pois a goroutine "dorme" e permite que a rotina principal tenha tempo de processar, e vice-versa.
+
+Relacione esse comportamento com a definição de corrotinas estudada no Capítulo 9: 
+O comportamento observado demonstra a principal característica de uma corrotina: a concorrência. Elas são projetadas para rodar de forma "não bloqueante", ou seja, o fluxo de execução principal não é interrompido para esperar que a corrotina termine. Isso é fundamental para o desenvolvimento de programas eficientes que precisam realizar várias tarefas simultaneamente, como processar requisições web ou fazer chamadas a bancos de dados sem travar a aplicação.
